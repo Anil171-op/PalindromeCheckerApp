@@ -1,20 +1,40 @@
-public class UseCase3PalindromeCheckerApp {
+import java.util.LinkedList;
+import java.util.Queue;
+import java.util.Stack;
+
+public class UseCase6QueueStackPalindromeApp {
 
     public static void main(String[] args) {
-        // Original string to check
-        String original = "racecar";
+        // Hardcoded string
+        String word = "level";
 
-        // Reverse string using loop
-        String reversed = "";
-        for (int i = original.length() - 1; i >= 0; i--) {
-            reversed += original.charAt(i); // String concatenation
+        // Queue (FIFO) and Stack (LIFO)
+        Queue<Character> queue = new LinkedList<>();
+        Stack<Character> stack = new Stack<>();
+
+        // Enqueue and push each character
+        for (int i = 0; i < word.length(); i++) {
+            char ch = word.charAt(i);
+            queue.add(ch);  // enqueue
+            stack.push(ch); // push
         }
 
-        // Compare original and reversed
-        if (original.equals(reversed)) { // equals() checks content
-            System.out.println(original + " is a palindrome.");
+        // Compare dequeue (queue) vs pop (stack)
+        boolean isPalindrome = true;
+        while (!queue.isEmpty()) {
+            char fromQueue = queue.remove(); // dequeue
+            char fromStack = stack.pop();    // pop
+            if (fromQueue != fromStack) {
+                isPalindrome = false;
+                break;
+            }
+        }
+
+        // Print result
+        if (isPalindrome) {
+            System.out.println(word + " is a palindrome.");
         } else {
-            System.out.println(original + " is not a palindrome.");
+            System.out.println(word + " is not a palindrome.");
         }
     }
 }
