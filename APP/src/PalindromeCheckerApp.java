@@ -1,20 +1,33 @@
-public class UseCase3PalindromeCheckerApp {
+import java.util.Stack;
+
+public class UseCase5PalindromeCheckerApp {
 
     public static void main(String[] args) {
-        // Original string to check
-        String original = "racecar";
+        // Hardcoded string to check
+        String word = "radar";
 
-        // Reverse string using loop
-        String reversed = "";
-        for (int i = original.length() - 1; i >= 0; i--) {
-            reversed += original.charAt(i); // String concatenation
+        // Create a stack of characters
+        Stack<Character> stack = new Stack<>();
+
+        // Push each character into the stack
+        for (int i = 0; i < word.length(); i++) {
+            stack.push(word.charAt(i));
         }
 
-        // Compare original and reversed
-        if (original.equals(reversed)) { // equals() checks content
-            System.out.println(original + " is a palindrome.");
+        // Pop characters from stack and compare with original
+        boolean isPalindrome = true;
+        for (int i = 0; i < word.length(); i++) {
+            if (word.charAt(i) != stack.pop()) {
+                isPalindrome = false;
+                break;
+            }
+        }
+
+        // Print result
+        if (isPalindrome) {
+            System.out.println(word + " is a palindrome.");
         } else {
-            System.out.println(original + " is not a palindrome.");
+            System.out.println(word + " is not a palindrome.");
         }
     }
 }
